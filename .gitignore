@@ -1,0 +1,47 @@
+# Python byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Packaging / build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Test & linter caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# PyTorch checkpoints, logs & local datasets
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.hdf5
+runs/
+lightning_logs/
+wandb/
+
+# Environment & secrets
+.env
+.env.local
+
+# IDE & OS artifacts
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

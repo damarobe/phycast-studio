@@ -1,0 +1,44 @@
+name: PhyCAST Studio CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }} Verification
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install CPU PyTorch and project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -r requirements.txt
+
+      - name: Verify Python syntax across all modules
+        run: |
+          python -m compileall -q backend tests run.py
+
+      - name: Run unit test suite (Physics, Geometry, Metrics, PyTorch 3-Stage Training)
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: FastAPI application import & route smoke test
+        run: |
+          python -c "from backend.main import app; routes = [r.path for r in app.routes]; assert '/api/health' in routes and '/api/simulate/forecast' in routes and '/api/train/start' in routes; print('FastAPI routes verified:', len(routes))"

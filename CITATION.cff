@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use PhyCAST or this interactive studio in your research, please cite the following work."
+title: "PhyCAST: Physics-Aware Cross-Species Transformers for Probabilistic Microclimate Risk Forecasting in Heterogeneous Orchards"
+type: software
+version: 1.0.0
+date-released: "2026-01-01"
+license: MIT
+authors:
+  - family-names: "Maskeliunas"
+    given-names: "Rytis"
+    affiliation: "Centre of Real Time Computer Systems, Kaunas University of Technology, Kaunas, Lithuania"
+  - family-names: "Damaševičius"
+    given-names: "Robertas"
+    affiliation: "Research and Development, Asia University, Taichung, Taiwan"
+keywords:
+  - physics-informed learning
+  - orchard decision support
+  - frost event prediction
+  - apple scab risk
+  - fourier neural operator
+  - graph transformer
+  - smart agriculture
+  - pytorch
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Maskeliunas"
+      given-names: "Rytis"
+    - family-names: "Damaševičius"
+      given-names: "Robertas"
+  title: "Physics-Aware Cross-Species Transformers for Probabilistic Microclimate Risk Forecasting in Heterogeneous Orchards"
+  year: 2026
